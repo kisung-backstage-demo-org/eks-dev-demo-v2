@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: "eks-dev-demo-v2"
+  title: "EKS: demo (v2)"
+  description: "Production-ready EKS cluster managed by Terraform"
+  tags:
+    - aws
+    - eks
+    - kubernetes
+    - terraform
+    - v2
+    - "dev"
+  annotations:
+    github.com/project-slug: "kisung-backstage-demo-org/eks-dev-demo-v2"
+    backstage.io/techdocs-ref: dir:.
+    aws.amazon.com/eks-cluster-name: "demo"
+    aws.amazon.com/region: "ap-northeast-2"
+    eks.aws.amazon.com/version: "1.31"
+    eks.aws.amazon.com/cluster-size: ""
+    argocd/app-namespace: "argocd"
+    argocd/instance-name: "demo-argocd"
+  links:
+    - url: "https://console.aws.amazon.com/eks/home?region=ap-northeast-2#/clusters/demo"
+      title: AWS EKS Console
+      icon: dashboard
+    - url: "https://github.com/kisung-backstage-demo-org/eks-dev-demo-v2/actions"
+      title: GitHub Actions
+      icon: github
+    - url: "https://github.com/kisung-backstage-demo-org/eks-dev-demo-v2"
+      title: Source Code
+      icon: code
+    - url: "https://argocd.example.com"
+      title: ArgoCD Dashboard
+      icon: dashboard
+      note: "Update URL after deployment"
+spec:
+  type: kubernetes-cluster
+  owner: "team:platform"
+  lifecycle: "dev"
+  system: platform
